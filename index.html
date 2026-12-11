@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhusudhan Rao · Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a full-stack MERN developer. Visitors read an introduction, an internship timeline, project cards with live demo links, grouped skills, education and contact details. It has a blueprint-style dark look with an animated diagram of a React, Express and MongoDB app, with data packets moving between the parts. Also called a developer resume site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, clean, junior-engineer honest. Nothing claimed that isn't on the resume.
+   IDEA: an engineering blueprint. The page reads like the system drawing of the apps he builds.
+   PICTURE: a live MERN architecture diagram, with requests and data moving between React, the API, auth and MongoDB.
+   COLOUR and TYPE: blueprint ink ground, white lines, coral for the data in motion, sky for links. Space Grotesk and Inter.
+   LAYOUT: big name and diagram as one hero, then bands: about, experience, projects, skills, education, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1b2e);--ink:light-dark(#0b1b2e,#e9eff7);--mute:light-dark(#4b5b72,#9db0c7);--card:light-dark(#ffffff,#10253d);--line:light-dark(#d6dfeb,#1e3a59);--acc:#ff6a3d;--sky:light-dark(#0a6fb0,#62c9ff);--grid:light-dark(rgba(11,27,46,.05),rgba(140,190,255,.06))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:var(--sky)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+.rv{transition:opacity .7s ease,transform .7s ease}.js .rv{opacity:0;transform:translateY(24px)}.js .rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--acc);color:#0b1b2e;font:700 16px "Space Grotesk";text-decoration:none;flex:none}
+.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap;flex:none}
+.links a:hover,.links a.on{color:var(--ink);background:var(--line)}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Back to top">MR</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hi{color:var(--mute);font-size:18px;margin:0 0 10px}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.hero h1 span{display:block;color:var(--mute);font-size:.36em;font-weight:500;letter-spacing:0;margin-top:12px}
+.role{font:600 clamp(20px,2.4vw,26px) "Space Grotesk";margin:22px 0 14px;min-height:1.4em}
+.role b{color:var(--acc);font-weight:600}.caret{display:inline-block;width:3px;height:1em;background:var(--acc);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.place{color:var(--mute);display:flex;gap:8px;align-items:center;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 10px 30px -12px var(--sky)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#0b1b2e}.btn.p:hover{box-shadow:0 12px 32px -10px var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,40px);margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{font-size:14px;color:var(--mute)}.stats strong{display:block;font:700 34px "Space Grotesk";color:var(--ink)}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 30px 70px -40px rgba(0,0,0,.6)}
+.dia svg{display:block;width:100%;height:auto}
+.dia .cap{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);padding:4px 6px 0}
+.dia .cap i{font-style:normal;display:inline-flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.nd rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.nd text{fill:var(--ink);font:600 15px "Space Grotesk"}.nd .s{fill:var(--mute);font:500 11px "JetBrains Mono",monospace}
+.wire{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 6}
+.el{fill:var(--mute);font:500 11px "JetBrains Mono",monospace}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="hi">Hello, I'm</p>
+    <h1>Madhusudhan Rao<span>Tirumaladasu Madhusudhan Rao</span></h1>
+    <p class="role" aria-live="polite"><b id="type">Full-stack MERN developer</b><span class="caret" aria-hidden="true"></span></p>
+    <p class="place"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Khammam, Telangana · B.Tech CSE, RGUKT Basar</p>
+    <div class="cta">
+      <a class="btn p" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div><strong data-n="300" data-s="+">300+</strong>DSA problems solved</div>
+      <div><strong data-n="5">5</strong>Programming languages</div>
+      <div><strong data-n="2">2</strong>MERN apps built</div>
+    </div>
+  </div>
+  <figure class="dia rv" style="margin:0" aria-label="Diagram of a MERN application: React UI sends requests to an Express and Node API, which checks JWT auth and reads and writes MongoDB">
+    <svg viewBox="0 0 460 400" role="img">
+      <defs>
+        <path id="w1" d="M120 104 C120 160 230 140 230 190"/>
+        <path id="w2" d="M345 104 C345 160 230 140 230 190"/>
+        <path id="w3" d="M230 254 L230 300"/>
+      </defs>
+      <use href="#w1" class="wire"/><use href="#w2" class="wire"/><use href="#w3" class="wire"/>
+      <g class="nd"><rect x="30" y="40" width="180" height="64" rx="14"/><text x="50" y="68">React UI</text><text class="s" x="50" y="88">components · context</text></g>
+      <g class="nd"><rect x="255" y="40" width="180" height="64" rx="14"/><text x="275" y="68">JWT Auth</text><text class="s" x="275" y="88">sign · verify token</text></g>
+      <g class="nd"><rect x="120" y="190" width="220" height="64" rx="14" style="stroke:var(--acc)"/><text x="140" y="218">Express + Node API</text><text class="s" x="140" y="238">REST · /api/*</text></g>
+      <g class="nd"><rect x="120" y="300" width="220" height="64" rx="14"/><text x="140" y="328">MongoDB</text><text class="s" x="140" y="348">users · posts · bookings</text></g>
+      <circle class="pulse" cx="324" cy="208" r="5" fill="var(--acc)"/>
+      <text class="el" x="40" y="160">GET /api/movies</text>
+      <text class="el" x="318" y="160">verify()</text>
+      <text class="el" x="242" y="282">find()</text>
+      <circle r="6" fill="var(--acc)"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+      <circle r="5" fill="var(--sky)"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w1"/></animateMotion></circle>
+      <circle r="5" fill="var(--acc)"><animateMotion dur="3.2s" begin=".6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w2"/></animateMotion></circle>
+      <circle r="6" fill="var(--acc)"><animateMotion dur="1.6s" begin=".3s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+      <circle r="5" fill="var(--sky)"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w3"/></animateMotion></circle>
+    </svg>
+    <figcaption class="cap"><span>How the apps I build fit together</span><span><i><span class="dot" style="background:var(--acc)"></span>request</i> <i><span class="dot" style="background:var(--sky)"></span>response</i></span></figcaption>
+  </figure>
+</div></header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{margin:0 0 16px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2 class="rv">I like turning logic into products people actually use</h2>
+  <div class="rv">
+    <p>I'm a Computer Science engineer from RGUKT Basar (2022–2026). I write clean, well-structured code and I enjoy working through problems carefully until they're solved.</p>
+    <p class="lead">Right now I build ERP applications on the MERN stack as an intern at Resonira Technologies. I'm looking for a software development role where I can work on real-world projects, build applications that scale, and keep learning from the people around me.</p>
+    <div class="facts">
+      <div><b>Currently</b>Full Stack Intern, Resonira</div>
+      <div><b>Focus</b>MERN · REST APIs</div>
+      <div><b>Practice</b>LeetCode · GFG · HackerRank</div>
+      <div><b>Based in</b>Telangana, India</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:40px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tl li{position:relative;padding:0 0 36px 48px}
+.tl li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl li.now::after{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;border:3px solid var(--acc);animation:ring 2s ease-out infinite}
+@keyframes ring{to{transform:scale(2.2);opacity:0}}
+.tl .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.tl .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.tl h3{font-size:22px}.tl .when{color:var(--mute);font-size:14px;white-space:nowrap}
+.tl .org{color:var(--sky);font-weight:600;margin:4px 0 10px}
+.tl ul{margin:0;padding-inline-start:18px;color:var(--mute)}.tl ul li{padding:0 0 4px}
+.tl ul li::before,.tl ul li::after{display:none}
+.badge{display:inline-block;background:var(--acc);color:#0b1b2e;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-inline-start:8px;vertical-align:3px}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <h2 class="rv">Experience</h2>
+  <ol class="tl">
+    <li class="now rv"><div class="card">
+      <div class="top"><h3>Full Stack Developer Intern<span class="badge">Current</span></h3><span class="when">Apr 2026 – Present</span></div>
+      <p class="org">Resonira Technologies · Karimnagar</p>
+      <ul><li>Develop ERP applications using MongoDB, Express.js, React.js and Node.js.</li><li>Build responsive UIs, REST APIs and database modules for core business workflows.</li><li>Join project and client meetings to gather requirements and track progress.</li></ul>
+    </div></li>
+  </ol>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.pc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.pc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.pc:hover::after{opacity:1}
+.shot{height:200px;background:var(--bg);border-bottom:1px solid var(--line);display:grid;place-items:center;padding:20px}
+.pb{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pb h3{font-size:24px}.pb p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 0}
+.tags li{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.plinks .btn{min-height:44px;padding:0 16px;font-size:15px}
+.seats{display:grid;grid-template-columns:repeat(10,18px);gap:6px}
+.screen{width:226px;height:6px;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--sky);opacity:.6;margin:0 auto 14px}
+.seat{width:18px;height:16px;border-radius:5px 5px 3px 3px;background:var(--line);transition:background .4s}
+.seat.t{background:var(--mute);opacity:.45}.seat.s{background:var(--acc)}
+.feed{width:min(260px,100%);display:grid;gap:10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--acc))}
+.bars i{display:block;height:7px;border-radius:4px;background:var(--line);margin:3px 0}
+.heart{color:var(--line);transition:color .3s,transform .3s;font-size:18px}.heart.on{color:var(--acc);transform:scale(1.25)}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2 class="rv">Projects</h2>
+  <p class="lead rv">Two full-stack apps, built end to end: the data model, the APIs and the interface.</p>
+  <div class="pgrid">
+    <article class="pc rv">
+      <div class="shot" aria-hidden="true"><div><div class="screen"></div><div class="seats" id="seats"></div></div></div>
+      <div class="pb">
+        <h3>Movie Ticket Booking</h3>
+        <p>A responsive booking platform with seat-selection logic, dynamic pricing and a smooth checkout flow. I designed REST APIs for movies, users and bookings, with session management and checks that keep the database consistent.</p>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>REST APIs</li></ul>
+        <div class="plinks"><a class="btn p" href="https://quickshow.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="https://github.com/madhusudhant03/movie-ticket-booking" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="pc rv">
+      <div class="shot" aria-hidden="true"><div class="feed" id="feed"></div></div>
+      <div class="pb">
+        <h3>Social Media Platform</h3>
+        <p>A social networking app with JWT-based authentication, secure REST APIs and React Context for state. Users can upload profile images, which are validated and stored through MongoDB. I kept the components small and well structured so the code stays easy to maintain.</p>
+        <ul class="tags"><li>React</li><li>Context API</li><li>JWT</li><li>Express</li><li>MongoDB</li></ul>
+        <div class="plinks"><a class="btn" href="https://github.com/madhusudhant03/Socialmedia-Platform" target="_blank" rel="noopener">View code on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:40px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sk h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sk h3 svg{color:var(--acc);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px;transition:border-color .2s,transform .2s}
+.chips li:hover{border-color:var(--sky);transform:translateY(-2px)}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2 class="rv">Skills</h2>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.edu{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.edu li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.edu b{display:block;font-size:17px}.edu span{color:var(--mute);font-size:14px}.edu .y{white-space:nowrap}
+.ach{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.ach li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.ach .big{font:700 30px "Space Grotesk";color:var(--acc);min-width:72px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap two">
+  <div class="rv">
+    <h2>Education</h2>
+    <ul class="edu">
+      <li><div><b>B.Tech, Computer Science &amp; Engineering</b><span>RGUKT, Basar</span></div><span class="y">2022 – 2026</span></li>
+      <li><div><b>Pre-University Course</b><span>RGUKT, Basar</span></div><span class="y">2020 – 2022</span></li>
+      <li><div><b>SSC</b><span>ZPHS Rebbavaram</span></div><span class="y">2019 – 2020</span></li>
+    </ul>
+  </div>
+  <div class="rv">
+    <h2>Achievements</h2>
+    <ul class="ach">
+      <li><span class="big">300+</span><span>DSA problems solved across LeetCode, GeeksforGeeks and HackerRank.</span></li>
+      <li><span class="big">2</span><span>Bootcamps completed, in HTML &amp; CSS and in JavaScript, both self-driven.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--acc);color:#0b1b2e;background-image:none}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact .lead{color:#2a1a12}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:34px}
+.cc{display:flex;align-items:center;gap:14px;background:#0b1b2e;color:#e9eff7;border-radius:16px;padding:16px 18px;text-decoration:none;min-height:72px;transition:transform .2s;border:0;font:inherit;text-align:start;cursor:pointer;width:100%}
+.cc:hover{transform:translateY(-3px)}
+.cc svg{flex:none;color:#ff6a3d}.cc small{display:block;color:#9db0c7;font-size:13px}.cc span{overflow-wrap:anywhere}
+.foot{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 class="rv">Let's build something together</h2>
+  <p class="lead rv">I'm open to software development roles. The quickest way to reach me is email.</p>
+  <div class="cgrid">
+    <button class="cc" id="mail" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small id="mailhint">Email · tap to copy</small>madhusudhant307@gmail.com</span></button>
+    <a class="cc" href="tel:+918688662767"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg><span><small>Phone</small>+91 86886 62767</span></a>
+    <a class="cc" href="https://www.linkedin.com/in/madhusudhan-rao-912977279/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.97c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg><span><small>LinkedIn</small>madhusudhan-rao</span></a>
+    <a class="cc" href="https://github.com/madhusudhant03" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span><small>GitHub</small>madhusudhant03</span></a>
+  </div>
+</div></section>
+<footer class="foot">© 2026 Tirumaladasu Madhusudhan Rao · Designed and built with care.</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Skills
+const skills=[
+ ['Programming','<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',['C','Java','Python','JavaScript','SQL']],
+ ['Web development','<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',['HTML','CSS','React.js','Node.js','Express.js','MongoDB','REST APIs']],
+ ['Problem solving','<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',['Data Structures','Algorithms','Debugging','Analytical Thinking']],
+ ['Tools','<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z"/>',['Git','GitHub','Postman','VS Code','Cursor','Excel + Pandas / OpenPyXL']],
+ ['Soft skills','<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.8 4 6"/>',['Logical Reasoning','Structured Communication','Adaptability','Teamwork','Time Management']]
+];
+document.getElementById('sgrid').innerHTML=skills.map(([t,ic,l])=>`<div class="sk rv"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</h3><ul class="chips">${l.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
+
+// Typing effect
+const roles=['Full-stack MERN developer','Building ERP apps at Resonira','300+ DSA problems solved','Clean, structured code'];
+const tEl=document.getElementById('type');
+if(!reduce){let r=0,i=roles[0].length,del=true;
+ const tick=()=>{const w=roles[r];
+  if(del){i--;if(i<=0){del=false;r=(r+1)%roles.length}}
+  else{i++;if(i>=roles[r].length){del=true;tEl.textContent=roles[r];return setTimeout(tick,2200)}}
+  tEl.textContent=roles[r].slice(0,Math.max(i,0));setTimeout(tick,del?35:70)};
+ setTimeout(tick,2600);}
+
+// Reveal on scroll + counters
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;let t0=null;
+ const step=ts=>{t0??=ts;const p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%3)*80+'ms';io.observe(el)});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io2.observe(el));
+
+// Active nav link
+const navLinks=[...document.querySelectorAll('.links a')];
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io3.observe(s));
+
+// Card spotlight
+document.querySelectorAll('.pc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+// Seat map: seats get picked one by one, like a real booking
+const seatsEl=document.getElementById('seats');
+const taken=new Set([3,4,12,17,23,24,25,31,38,44,46]);
+seatsEl.innerHTML=Array.from({length:50},(_,k)=>`<span class="seat${taken.has(k)?' t':''}"></span>`).join('');
+const seatEls=[...seatsEl.children];const pick=[26,27,28];let sp=0;
+if(!reduce)setInterval(()=>{if(sp<pick.length){seatEls[pick[sp]].classList.add('s');sp++}else{pick.forEach(k=>seatEls[k].classList.remove('s'));sp=0}},900);
+else pick.forEach(k=>seatEls[k].classList.add('s'));
+
+// Feed: posts get liked in turn
+const feedEl=document.getElementById('feed');
+feedEl.innerHTML=[70,52,84].map(w=>`<div class="post"><span class="av"></span><span class="bars"><i style="width:${w}%"></i><i style="width:${w-28}%"></i></span><span class="heart">♥</span></div>`).join('');
+const hearts=[...feedEl.querySelectorAll('.heart')];let hp=0;
+if(!reduce)setInterval(()=>{hearts.forEach((h,k)=>h.classList.toggle('on',k===hp));hp=(hp+1)%hearts.length},1200);
+else hearts[0].classList.add('on');
+
+// Copy email
+const mail=document.getElementById('mail'),hint=document.getElementById('mailhint');
+mail.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('madhusudhant307@gmail.com');hint.textContent='Copied to clipboard ✓'}catch(e){hint.textContent='Email · select to copy'}setTimeout(()=>hint.textContent='Email · tap to copy',2200)});
+}
+</script>
+</body>
+</html>
